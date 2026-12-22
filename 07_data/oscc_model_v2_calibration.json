@@ -1,0 +1,136 @@
+{
+  "model": "four-state OSCC phenotype-transition model",
+  "version": "2.0",
+  "changes_from_v1": [
+    "CORRECTION: v1 called equal proliferation an 'assumption'. Vipparthi Fig 1E MEASURES it (4-day CellTrace-Violet). The paper's text says no significant differences, but its own figure reports Green vs Blue at p=0.001 (GBC02) and p=0.02 (SCC-029B).",
+    "ADDED mechanism 1: state-dependent proliferation, measured not fitted.",
+    "ADDED mechanism 2: microenvironmental suppression of CD24 acquisition (sigma), one fitted parameter.",
+    "DIAGNOSIS: the culture-tissue gap is on the CD24 axis, not the ALDH axis. A first attempt suppressing ALDH moved the observable by <5 percentage points and could not reach tissue."
+  ],
+  "mechanism1_proliferation": {
+    "source": "Vipparthi Fig 1E, digitized; 4-day CellTrace-Violet dye dilution",
+    "prolif_index_4d": {
+      "GBC02": {
+        "Red": 9.48,
+        "Orange": 10.9,
+        "Green": 7.46,
+        "Blue": 12.53
+      },
+      "SCC029B": {
+        "Red": 38.37,
+        "Orange": 41.12,
+        "Green": 31.67,
+        "Blue": 42.83
+      }
+    },
+    "per_day_growth": {
+      "GBC02": {
+        "Red": 1.7546,
+        "Orange": 1.8168,
+        "Green": 1.6525,
+        "Blue": 1.8814
+      },
+      "SCC029B": {
+        "Red": 2.4888,
+        "Orange": 2.5322,
+        "Green": 2.3723,
+        "Blue": 2.5583
+      }
+    },
+    "green_vs_blue_per_day_deficit_pct": {
+      "GBC02": 12.2,
+      "SCC029B": 7.3
+    },
+    "published_p_values": {
+      "GBC02": "0.001",
+      "SCC029B": "0.02",
+      "comparison": "Green (CD24-high/ALDH-high) vs Blue (CD24-high/ALDH-low)",
+      "location": "printed INSIDE the Fig 1E plot area on the Green-Blue significance bracket; three other brackets in each panel are labelled 'ns'",
+      "not_in": "figure legend, main text, or any PDF text-layer extraction \u2014 these are graphical annotations, so text search will NOT find them and will appear to refute this claim",
+      "how_to_verify": "render Vipparthi2022.pdf page 4 at 400 dpi; GBC02 panel approx (2100,1400)-(3200,1900), SCC-029B panel approx (2100,1980)-(3200,2450)",
+      "evidence_artifact": "evidence_fig1E_pvalues.png",
+      "caution": "the paper's TEXT states 'we did not observe significant differences in proliferation indices among the four subpopulations'. The claim here is that text and figure DISAGREE, not that the text reports significance."
+    },
+    "fitted": false,
+    "lines_without_data": [
+      "SCC070"
+    ],
+    "effect_alone": "closes only ~10% of the culture-tissue gap (GBC02 Green/gate 32.3%->28.6%; tissue 3.3%)"
+  },
+  "mechanism2_cd24_suppression": {
+    "diagnosis": {
+      "green_pct_of_gate_tissue": [
+        1.94,
+        0.2,
+        17.28,
+        8.57,
+        3.27
+      ],
+      "red_pct_of_gate_tissue": [
+        98.1,
+        99.8,
+        82.7,
+        91.4,
+        96.7
+      ],
+      "red_pct_of_gate_celllines": {
+        "GBC02": 56.2,
+        "SCC029B": 41.6,
+        "SCC070": 37.5
+      },
+      "conclusion": "in vivo ALDH-high compartment is 82.7-99.8% CD24-low; in culture only 37.5-56.2%. The discrepancy is CD24-axis."
+    },
+    "operator": "CD24-low->high flux / (1+sigma); CD24-high->low flux * (1+sigma); renormalized",
+    "fitted": true,
+    "n_free_parameters": 1
+  },
+  "joint_fit": {
+    "targets": {
+      "green_frac_of_aldh_high_gate": 0.0327,
+      "aldh_high_gate_pct_of_tumour": 4.72
+    },
+    "results": {
+      "GBC02": {
+        "eps": 0.004,
+        "sigma": 26.33,
+        "green_of_gate_pct": 3.27,
+        "gate_pct": 4.72,
+        "csc_pct_of_tumour": 0.154,
+        "loss": 0.0
+      },
+      "SCC029B": {
+        "eps": 0.5,
+        "sigma": 0.53,
+        "green_of_gate_pct": 5.28,
+        "gate_pct": 2.91,
+        "csc_pct_of_tumour": 0.154,
+        "loss": 0.4617
+      }
+    },
+    "observed_csc_pct": {
+      "median": 0.142,
+      "range": [
+        0.02,
+        0.816
+      ]
+    }
+  },
+  "structural_finding_SCC029B": {
+    "problem": "cannot reach both tissue observables at ANY (eps,sigma); floor loss 0.58 vs GBC02 0.009 (67x)",
+    "cause": "published Orange (CD24-low/ALDH-low) self-loop is 0.99, a near-absorbing sink. Orange sits OUTSIDE the ALDH-high gate, so any parameterization matching the Green/gate ratio drives the gate to <=1.69%, below the patient minimum of 1.66%.",
+    "gbc02_orange_selfloop": 0.91,
+    "scc029b_orange_selfloop": 0.99,
+    "attainable_gate_pct_when_green_ratio_matched": {
+      "GBC02": [
+        1.4,
+        48.19
+      ],
+      "SCC029B": [
+        0.02,
+        1.69
+      ]
+    },
+    "interpretation": "a testable claim about the published SCC-029B matrix, not a fitting failure: either that self-loop is over-estimated, or SCC-029B is not representative of tumour tissue."
+  },
+  "verdict": "GBC02 reproduces both independent tissue observables exactly and predicts CSC=0.154% of tumour against an observed median of 0.142%. v1 over-predicted by 10-20x. SCC-029B is structurally blocked."
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Extracted values, digitisation records and Markov model for a re-analysis of cancer stem cell fractions in oral squamous cell carcinoma",
+  "description": "This dataset supports a re-analysis of two published open-access studies of cancer stem cell (CSC) abundance in oral squamous cell carcinoma (OSCC): an agent-based simulation of CSC-driven tumour growth (Poleszczuk et al. 2015, PLoS Comput Biol 11:e1004025) and a flow-cytometric characterisation of stem-like states (Vipparthi et al. 2022, iScience 25:104317).\n\nNo new experimental data were generated. Every value was extracted from the figures, supplementary material and text of those two open-access articles, or computed from them. The source PDFs and the manuscript are not included here.\n\nThree results. (1) Patient CSC percentages here are fractions of an ALDH-high flow-cytometry gate, not of the tumour; rescaling by per-tumour ALDH-high fractions from the supplement lowers each by a median factor of 21. (2) \"CSC fraction\" denotes at least four distinct measurables spanning four orders of magnitude, from in-vivo tumour-initiating frequency to sphere-forming frequency in sorted culture. (3) The published OSCC transition matrices are absorbing: propagated forward they drive the CD24-low compartment to extinction, and the flux needed to restore the observed steady state (0.018-0.022/day) exceeds the bound measured from the Day-10 repopulation panels of all three lines by 6- to 28-fold once reading precision is propagated.\n\nContents (32 files, including MANIFEST.csv):\n- data/ - 18 tables: all 57 extracted values with per-value provenance; the complete adjudication record (raw readings behind the ICC statistics, first-round concordance, the two disputed values with their resolutions, a blinded re-measurement of 32 values, and the withheld key); digitised patient quadrants, repopulation panels for all three lines, simulation time courses, per-line bounds on the de-differentiation rate, and the parameterisation record\n- model/ - the four-state Markov model (NumPy), parameters, calibration records, and a 56-check suite run with `python test_oscc_model.py`\n- figures/ - the four manuscript figures at 300 dpi\n- supplementary/ - Supplementary Methods S1 and the two adjudication reports\n\nMANIFEST.csv lists the other 31 files with size and SHA-256 checksum.\n\nReuse notes. Values are figure-derived with a precision floor of +/-0.5 percentage points; S1_provenance_table.csv names the source panel for each. Patient quantities come from n = 5 tumours spanning roughly 40-fold and support an order-of-magnitude statement, not a population estimate. The first adjudication round is not independent verification: its two reviewer columns matched on every row including free-text notes, so they constitute one return; the blinded round was run for that reason. All three reported intraclass correlation values recompute from adjudication_raw_readings.csv. Matrix convention: rows = FROM state, columns = TO state, row-stochastic, per day, state order Red, Orange, Green, Blue (CD24-low/ALDH-high, CD24-low/ALDH-low, CD24-high/ALDH-high, CD24-high/ALDH-low).",
+  "categories": [
+    "Oral Cancer",
+    "Cancer Stem Cell",
+    "Flow Cytometry",
+    "Mathematical Modelling",
+    "Research Data Reuse"
+  ],
+  "keywords": [
+    "oral squamous cell carcinoma",
+    "cancer stem cells",
+    "ALDH",
+    "CD24",
+    "CD44",
+    "flow cytometry gating",
+    "denominator",
+    "Markov model",
+    "phenotypic plasticity",
+    "de-differentiation",
+    "figure digitisation",
+    "data extraction",
+    "reproducibility",
+    "meta-research"
+  ],
+  "licence": "CC BY 4.0",
+  "data_type": "Dataset (derived/secondary; includes analysis code)",
+  "related_works": [
+    {
+      "relation": "IsDerivedFrom",
+      "doi": "10.1371/journal.pcbi.1004025",
+      "title": "Evolution and phenotypic selection of cancer stem cells"
+    },
+    {
+      "relation": "IsDerivedFrom",
+      "doi": "10.1016/j.isci.2022.104317",
+      "title": "Emergence of hybrid states of stem-like cancer cells correlates with poor prognosis in oral cancer"
+    },
+    {
+      "relation": "IsSupplementTo",
+      "doi": "(manuscript DOI on acceptance)",
+      "title": "A denominator artefact and a comparator choice explain most of an apparent conflict between computed and measured cancer stem cell fractions in oral squamous cell carcinoma"
+    }
+  ],
+  "contributors": [
+    {
+      "order": 1,
+      "name": "Gou Rean Wong",
+      "role": "Corresponding author",
+      "affiliation": "Department of Preclinical Sciences, Faculty of Dentistry, MAHSA University, 42610 Kuala Lumpur, Malaysia",
+      "orcid": "0000-0002-7082-3307",
+      "email": "gourean@gmail.com"
+    },
+    {
+      "order": 2,
+      "name": "Yee Fan Choon",
+      "role": "Author",
+      "affiliation": "Department of Pediatric Dentistry, Faculty of Dental Medicine, Universitas Airlangga, Surabaya 60132, Indonesia",
+      "orcid": "0000-0002-5831-3435",
+      "email": "choonyeefan@yahoo.com"
+    },
+    {
+      "order": 3,
+      "name": "Yee Wen Choon",
+      "role": "Author",
+      "affiliation": "XPETO Pte Ltd, 114 Lavender Street, 07-75, #2 CT Hub, 338729 Singapore",
+      "orcid": "0000-0003-0787-5945",
+      "email": "ewenchoon@gmail.com"
+    }
+  ],
+  "doi": "10.17632/bfckyn6b4f.1",
+  "version": "V1 identifier; current package is V2 content",
+  "citation": "Choon, Yee Fan (2026), \u201cExtracted values, digitisation records and Markov model for a re-analysis of cancer stem cell fractions in oral squamous cell carcinoma\u201d, Mendeley Data, V1, doi: 10.17632/bfckyn6b4f.1",
+  "doi_status": "supplied by depositor; unverified \u2014 returns 404 at DataCite and Crossref. The .1 suffix pins it to V1; the accompanying archive is V2 content and will mint a DOI ending .2 on upload. Confirm the live record's title matches the citation below before use."
+}

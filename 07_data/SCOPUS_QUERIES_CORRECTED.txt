@@ -1,0 +1,200 @@
+CORRECTED SCOPUS QUERIES — run in Advanced search, one per box, record every count
+===================================================================================
+Replaces blocks B1-B3 of README_database_search_strategy.md.
+B4 executed correctly and does not need re-running.
+
+RULE FOR THIS ROUND: a zero only counts as evidence of absence if the LADDER
+below shows every single concept block returning a non-zero count on its own.
+A zero from a compound query whose parts were never tested separately is an
+unexplained zero, not a finding.
+
+
+-----------------------------------------------------------------------------
+B1 — AUTHOR SWEEP.  The original queries were invalid and could only ever
+return 0.  AU-ID() and AF-ID() take NUMERIC Scopus identifiers, not names.
+-----------------------------------------------------------------------------
+
+B1-step1  Resolve the IDs first, by hand, not by guessing:
+  - Scopus > Authors tab > search surname "Singh", forename "Sandeep",
+    affiliation "National Institute of Biomedical Genomics".  Note the
+    numeric Author ID from the matching profile.
+  - Scopus > Affiliations tab > "National Institute of Biomedical Genomics".
+    Note the numeric Affiliation ID.
+  Write both numbers in the evidence table before going further.
+
+B1-step2  Then run, substituting the numbers you found:
+  AU-ID(<numeric author id>)
+  AF-ID(<numeric affiliation id>) AND PUBYEAR > 2021
+
+B1-alt    Name-based equivalent that needs no ID lookup — run this as well,
+          it is the safety net if the ID resolution picked the wrong profile:
+  AUTHLASTNAME(singh) AND AUTHFIRST(sandeep) AND AFFIL("biomedical genomics")
+
+B1-topic  Affiliation + topic, independent of author disambiguation:
+  AFFIL("National Institute of Biomedical Genomics") AND TITLE-ABS-KEY((oral OR OSCC OR HNSCC) AND (stem OR plasticity OR "cell state" OR heterogeneity)) AND PUBYEAR > 2021
+
+Repeat B1-alt / B1-topic for:
+  AFFIL("Indian Institute of Science") + AUTHLASTNAME(jolly)
+  AFFIL("Cleveland Clinic") + AUTHLASTNAME(vipparthi)
+
+
+=============================================================================
+!! READ FIRST — PARENTHESES ARE NOT OPTIONAL RIGHT NOW !!
+=============================================================================
+Scopus is mid-migration on Boolean operator precedence, and its own
+documentation currently disagrees with its own announcement.
+
+  OLD (Elsevier's historical rule, unique to Scopus):
+      1. OR   2. W/n and PRE/n   3. AND   4. AND NOT
+      i.e. OR is evaluated BEFORE AND.
+
+  NEW (industry standard), announced on the Scopus blog (24 March 2025):
+      1. AND NOT   2. AND (the implicit default)   3. OR (lowest)
+      i.e. AND is evaluated BEFORE OR.
+      Stated to roll out "starting in late 2025" and be finalised
+      "in early 2026".
+
+  BUT: Elsevier's live advanced-search help page STILL documents the OLD
+  OR-first order as of its most recent update. So we cannot assume the new
+  rule is in force on any given instance — the announcement says it should
+  be, the documentation says it is not, and neither tells you what your
+  session actually did.
+
+An UNPARENTHESISED query therefore means two completely different things
+depending on which rule is live, and it returns a plausible-looking number
+either way, with no warning and no way to tell after the fact.
+
+Source: blog.scopus.com, "Boolean searches in Scopus: understanding operator
+precedence and best practices"; Elsevier Support Center, "How can I best use
+the Advanced search?".
+
+Worked example.  This query:
+
+  TITLE-ABS-KEY("absorbing state" OR "absorbing Markov" OR "stationary distribution"
+                AND "cancer stem cell*" OR "cell state transition*")
+
+  under OLD precedence means:   (A OR B OR C) AND (D OR E)        -> ~6 records
+  under NEW precedence means:   A OR B OR (C AND D) OR E          -> >11,000 records
+
+Both run. Neither errors. Only one is the question you asked.
+
+RULE: parenthesise every concept block explicitly, every time. Parentheses
+override precedence under both regimes — Elsevier says so explicitly, noting
+that the old rules can still be enforced by manually grouping terms — so a
+fully bracketed query is the only form that is stable across the migration.
+Every query in this file is written that way; keep it that way if you edit them.
+
+Note on results already obtained: the L4 and L2-AND-L3 runs were both fully
+parenthesised, so their counts (0 and 13) are unaffected by this and do not
+need repeating. The original B2/B3 queries in the README were also bracketed,
+so precedence does NOT explain their zeros.
+=============================================================================
+
+
+-----------------------------------------------------------------------------
+B2 — ABSORBING / STEADY-STATE.  Syntax was valid; run as a ladder so a zero
+is attributable to a specific step.
+-----------------------------------------------------------------------------
+
+L1  TITLE-ABS-KEY("absorbing state" OR "absorbing Markov" OR "stationary distribution")
+L2  TITLE-ABS-KEY("cancer stem cell*" OR "cell state transition*")
+L3  TITLE-ABS-KEY("transition matri*" OR "transition probabilit*")
+L4  L1 AND L2
+L5  L1 AND L2 AND L3          <- the original B2 query
+L6  TITLE-ABS-KEY("Markov chain" OR "discrete time Markov") AND TITLE-ABS-KEY("oral cancer" OR OSCC OR "head and neck") AND TITLE-ABS-KEY(stem OR phenotyp*)
+L7  TITLE-ABS-KEY(CellTrans)              <- NOTE: no AND cancer. Returned 0 before; PubMed finds 5, so a 0 here means the query did not execute.
+L8  TITLE-ABS-KEY(CellTrans) AND TITLE-ABS-KEY(cancer)
+
+Record L1, L2, L3 individually.  If any of them is 0 on its own, stop: the
+problem is execution, not the literature.
+
+
+-----------------------------------------------------------------------------
+B3 — DE-DIFFERENTIATION RATE.  The original zero is NOT credible: the PubMed
+equivalent, restricted to title/abstract only (narrower than Scopus
+TITLE-ABS-KEY), returns 18 records.  Re-run as a ladder.
+-----------------------------------------------------------------------------
+
+L1  TITLE-ABS-KEY(dedifferentiation OR "de-differentiation" OR "phenotypic reversion" OR "reverse transition")
+L2  TITLE-ABS-KEY("cancer stem cell*" OR "non-stem")
+L3  L1 AND L2
+L4  L3 AND TITLE-ABS-KEY(rate OR probability OR flux)      <- the original B3 query
+L5  TITLE-ABS-KEY(CD24 AND (ALDH OR ALDH1A3)) AND TITLE-ABS-KEY(transition OR plasticity OR interconver*) AND TITLE-ABS-KEY(oral OR "head and neck")
+
+L1 alone should return thousands.  If it does not, see the checklist below.
+
+
+-----------------------------------------------------------------------------
+IF A SINGLE-CONCEPT QUERY RETURNS 0 — check these in order
+-----------------------------------------------------------------------------
+1. "Search within results" — the most common cause.  If a previous search is
+   still active, Scopus ANDs the new query against it silently.  Start each
+   query from a clean Advanced search page.
+2. Left-hand limiters still applied from an earlier search: year range,
+   document type, subject area, open-access.  Clear all.
+3. Quote characters.  If the query was copied out of the Word (.docx) version
+   of the strategy, the straight quotes may have become curly quotes, which
+   Scopus does not always interpret.  Retype the quotes in the search box, or
+   copy from THIS plain-text file instead.
+4. Line breaks.  Paste each query as a single line; remove the indentation
+   used for readability in the strategy document.
+
+
+-----------------------------------------------------------------------------
+B5 — THE ONE REMAINING BLOCK.  Tests Claim D's NARROWED wording.
+-----------------------------------------------------------------------------
+Why this block exists: B1-B4 each tested a claim, and three of the four claims
+had to be narrowed because a paper used vocabulary the query did not contain.
+Claim D has been narrowed twice but has never been tested by a query built
+against its CURRENT wording.  B5 is that query.
+
+DESIGN RULE: B5 imposes NO stemness requirement.  That is the entire point.
+Nazari 2020 was missed because every earlier query paired a modelling term with
+stem-state vocabulary, and Nazari is framed as IL-6 signalling and self-renewal.
+B5 therefore asks only: is this head-and-neck, and is it a model?  Everything
+else is decided at screening, not by the query.
+
+  B5   TITLE-ABS-KEY(("head and neck" OR HNSCC OR "oral squamous" OR OSCC
+                      OR "oral cancer" OR "oral carcinoma")
+                     AND ("mathematical model" OR "computational model"
+                      OR "in silico" OR "agent-based" OR "cellular automat*"
+                      OR "multiscale model*" OR "ordinary differential equation*"
+                      OR "stochastic model*" OR Markov OR "simulation model"))
+
+SIZE — RUN AND CONFIRMED.  This exact query returned 1,587 records in Scopus.
+The PubMed equivalent of this exact term set returns 1,263.  (An earlier draft
+of this file quoted 690; that was the count for a TRIMMED variant used while
+sizing, which dropped "oral carcinoma", "cellular automat*", "ordinary
+differential equation*", "stochastic model*" and "simulation model".  The 690
+figure did not belong to the query printed above and has been corrected.)
+The export does not need hand-screening — send the CSV and it will be screened
+computationally, the same way the 725-record B3 export was.
+
+POSITIVE CONTROLS — check these before trusting the count.  Both are present in
+the executed Scopus return, confirmed directly on the 1,587-record export; if a
+future re-run does not contain them, the query did not execute as written and
+the count is meaningless:
+  - Nazari 2020,  10.1158/0008-5472.CAN-19-1846
+  - Forster 2017, 10.1002/mp.12130
+
+WHAT WOULD FALSIFY THE CLAIM: any head-and-neck model that (a) defines its
+cell states by surface or enzymatic markers, (b) carries explicit transition
+rates between those states, or (c) contains a non-stem to stem term.  Any one
+of the three is enough.
+
+SUB-BLOCK SIZES, measured on the executed 1,587-record export rather than
+estimated.  These are the three falsification criteria, counted directly:
+  marker-defined states (CD44/CD24/ALDH/CD133/SOX2/BMI1/OCT4/NANOG) : 14
+  explicit transition rates / matrices / interconversion            : 24
+  non-stem to stem language (dedifferentiation, plasticity)         : 9
+  union of the three, also carrying dynamical-model language        : 26
+
+There is therefore no need for a separate narrower Scopus run: the sharper
+sub-blocks are already contained in the export and have been screened from it.
+
+-----------------------------------------------------------------------------
+WHAT TO RECORD
+-----------------------------------------------------------------------------
+For every line above: the query as actually run (paste it back), the count,
+and the date.  Counts of 0 are results and must be recorded, not skipped —
+but only after the ladder shows the component blocks are non-zero.

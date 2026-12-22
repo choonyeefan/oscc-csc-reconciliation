@@ -1,0 +1,179 @@
+{
+  "states": [
+    "Red",
+    "Orange",
+    "Green",
+    "Blue"
+  ],
+  "matrix_convention": "rows = FROM, cols = TO; row-stochastic; per-day; read from Vipparthi Fig 3A by arrowhead",
+  "transition_matrices_per_day": {
+    "GBC02": [
+      [
+        0.92,
+        0.06,
+        0.02,
+        0.0
+      ],
+      [
+        0.0,
+        0.91,
+        0.0,
+        0.08
+      ],
+      [
+        0.0,
+        0.0,
+        0.89,
+        0.11
+      ],
+      [
+        0.0,
+        0.0,
+        0.01,
+        0.99
+      ]
+    ],
+    "SCC029B": [
+      [
+        0.7,
+        0.21,
+        0.06,
+        0.03
+      ],
+      [
+        0.0,
+        0.99,
+        0.0,
+        0.01
+      ],
+      [
+        0.0,
+        0.0,
+        0.8,
+        0.2
+      ],
+      [
+        0.0,
+        0.0,
+        0.01,
+        0.99
+      ]
+    ],
+    "SCC070": [
+      [
+        0.85,
+        0.13,
+        0.02,
+        0.0
+      ],
+      [
+        0.08,
+        0.84,
+        0.01,
+        0.07
+      ],
+      [
+        0.0,
+        0.0,
+        0.86,
+        0.14
+      ],
+      [
+        0.0,
+        0.0,
+        0.08,
+        0.92
+      ]
+    ]
+  },
+  "detection_floor_per_day": 0.01,
+  "observed_composition_pct": {
+    "GBC02": [
+      9.0,
+      18.6,
+      7.0,
+      65.5
+    ],
+    "SCC029B": [
+      4.2,
+      53.0,
+      5.9,
+      36.9
+    ],
+    "SCC070": [
+      9.7,
+      22.5,
+      16.2,
+      51.6
+    ]
+  },
+  "cisplatin_matrices_SCC070_CD24plus": {
+    "untreated": {
+      "Green": {
+        "Green": 0.8,
+        "Blue": 0.2
+      },
+      "Blue": {
+        "Green": 0.01,
+        "Blue": 0.99
+      }
+    },
+    "cisplatin_2uM": {
+      "Green": {
+        "Green": 0.9,
+        "Blue": 0.01
+      },
+      "Blue": {
+        "Green": 0.05,
+        "Blue": 0.95
+      }
+    }
+  },
+  "required_backflux_CD24hi_to_Red_per_day": {
+    "GBC02": 0.0085,
+    "SCC029B": 0.1658,
+    "SCC070": 0.01
+  },
+  "poleszczuk_csc_fraction_pct_t730": {
+    "no_mutation": 0.186,
+    "pmut0.1": 0.237,
+    "pmut0.3": 0.379,
+    "pmut0.5_lower_bound": 0.777
+  },
+  "poleszczuk_initial_traits": {
+    "ps": 0.05,
+    "rho_max": 10,
+    "mu": 15,
+    "alpha": 0.01,
+    "lattice_um": 10,
+    "dt_day": 0.041666666666666664
+  },
+  "patient_csc_pct_corrected": {
+    "values": [
+      0.07,
+      0.02,
+      0.816,
+      0.142,
+      0.231
+    ],
+    "median": 0.142,
+    "range": [
+      0.02,
+      0.816
+    ]
+  },
+  "biopsy_csc_pct_range": [
+    0.7,
+    10.0
+  ],
+  "elda_sphere_forming_pct": {
+    "GBC02/Red": 33.67,
+    "GBC02/Orange": 16.03,
+    "GBC02/Green": 9.07,
+    "GBC02/Blue": 4.19,
+    "SCC-070(CD24+)/Green": 16.72,
+    "SCC-070(CD24+)/Blue": 6.38,
+    "SCC-032/Red": 0.63,
+    "SCC-032/Orange": 0.63
+  }
+}

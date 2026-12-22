@@ -1,0 +1,3 @@
+ID,item,agent,reviewers,remeasured,tol,verdict
+V006,SCC-029B Green (CD24-hi/ALDH-hi),5.9,52.6,6.2,0.5,reviewers misread — 52.6 is the ORANGE segment (remeasured 52.4); agent stands
+V008,GBC035 Green (CD24-hi/ALDH-hi),31.0,30.0,29.4,0.5,agent wrong by 1.6 pp; reviewers closer but also high; adopt 29.4

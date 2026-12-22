@@ -1,0 +1,8 @@
+day,family_lo,family_hi,family_in_green_range,green_overlap_frac,family_in_red_range,red_overlap_frac
+200,0.149,0.193,True,1.0,False,0.0
+300,0.163,0.238,True,1.0,False,0.0
+400,0.176,0.303,True,1.0,False,0.0
+500,0.18,0.42,True,1.0,False,0.0
+600,0.184,0.609,True,1.0,False,0.0
+675,0.189,0.796,True,1.0,False,0.23
+730,0.19,0.796,True,1.0,False,0.23

@@ -1,0 +1,3 @@
+comparator,n,median,data_lo,data_hi,span_fold,boot_ci_lo,boot_ci_hi,falsepass_5decade_pct,falsepass_3decade_pct
+CD24-high (committed),5,0.142,0.02,0.816,40.8,0.02,0.816,32.0,54.0
+CD24-low (potent),5,3.156,0.654,6.303,9.6,0.654,6.303,20.0,33.0

@@ -1,0 +1,268 @@
+{
+  "model": "four-state OSCC phenotype-transition model (non-spatial)",
+  "version": "1.0",
+  "states": [
+    "Red",
+    "Orange",
+    "Green",
+    "Blue"
+  ],
+  "convention": "rows = FROM, cols = TO; per-day; row-stochastic",
+  "published_matrices": {
+    "GBC02": [
+      [
+        0.92,
+        0.06,
+        0.02,
+        0.0
+      ],
+      [
+        0.0,
+        0.91,
+        0.0,
+        0.08
+      ],
+      [
+        0.0,
+        0.0,
+        0.89,
+        0.11
+      ],
+      [
+        0.0,
+        0.0,
+        0.01,
+        0.99
+      ]
+    ],
+    "SCC029B": [
+      [
+        0.7,
+        0.21,
+        0.06,
+        0.03
+      ],
+      [
+        0.0,
+        0.99,
+        0.0,
+        0.01
+      ],
+      [
+        0.0,
+        0.0,
+        0.8,
+        0.2
+      ],
+      [
+        0.0,
+        0.0,
+        0.01,
+        0.99
+      ]
+    ],
+    "SCC070": [
+      [
+        0.85,
+        0.13,
+        0.02,
+        0.0
+      ],
+      [
+        0.08,
+        0.84,
+        0.01,
+        0.07
+      ],
+      [
+        0.0,
+        0.0,
+        0.86,
+        0.14
+      ],
+      [
+        0.0,
+        0.0,
+        0.08,
+        0.92
+      ]
+    ]
+  },
+  "observed_composition_fraction": {
+    "GBC02": [
+      0.09,
+      0.18600000000000003,
+      0.07,
+      0.655
+    ],
+    "SCC029B": [
+      0.042,
+      0.53,
+      0.059000000000000004,
+      0.369
+    ],
+    "SCC070": [
+      0.09699999999999999,
+      0.225,
+      0.162,
+      0.516
+    ]
+  },
+  "detection_floor_per_day": 0.01,
+  "dediff_schemes": {
+    "mirror": "Green->Red, Blue->Orange (ALDH-preserving)",
+    "to_red": "Green->Red, Blue->Red"
+  },
+  "calibration": {
+    "selected": {
+      "scheme": "to_red",
+      "target": "cd24_low",
+      "rationale": "lowest mean 4-state L1 error (0.191) and tightest cross-line eps spread (1.3x)"
+    },
+    "eps_per_day": {
+      "GBC02": 0.0175,
+      "SCC029B": 0.0182,
+      "SCC070": 0.0223
+    },
+    "eps_sensitivity_95CI": {
+      "GBC02": [
+        0.0127,
+        0.0221
+      ],
+      "SCC029B": [
+        0.0018,
+        0.0487
+      ],
+      "SCC070": [
+        0.0164,
+        0.0291
+      ]
+    },
+    "alternatives_scored": {
+      "mirror/red": {
+        "GBC02": null,
+        "SCC029B": null,
+        "SCC070": 0.0157
+      },
+      "mirror/cd24_low": {
+        "GBC02": 0.0292,
+        "SCC029B": 0.0135,
+        "SCC070": 0.0257
+      },
+      "to_red/red": {
+        "GBC02": 0.0085,
+        "SCC029B": 0.1658,
+        "SCC070": 0.01
+      },
+      "to_red/cd24_low": {
+        "GBC02": 0.0175,
+        "SCC029B": 0.0182,
+        "SCC070": 0.0223
+      }
+    },
+    "alternatives_scores": {
+      "mirror/cd24_low": {
+        "mean_L1_4state": 0.1932,
+        "eps_spread_fold": 2.16
+      },
+      "mirror/red": {
+        "mean_L1_4state": 0.2297,
+        "eps_spread_fold": 1.0
+      },
+      "to_red/cd24_low": {
+        "mean_L1_4state": 0.1914,
+        "eps_spread_fold": 1.27
+      },
+      "to_red/red": {
+        "mean_L1_4state": 0.4112,
+        "eps_spread_fold": 19.51
+      }
+    }
+  },
+  "published_matrix_diagnosis": {
+    "absorbing": true,
+    "cd24_low_stationary_published": 0.0,
+    "cd24_low_halflife_days": {
+      "GBC02": 10,
+      "SCC029B": 67,
+      "SCC070": 12
+    }
+  },
+  "cisplatin_block_SCC070_GreenBlue": {
+    "untreated": [
+      [
+        0.8,
+        0.2
+      ],
+      [
+        0.01,
+        0.99
+      ]
+    ],
+    "cisplatin_2uM": [
+      [
+        0.9,
+        0.01
+      ],
+      [
+        0.05,
+        0.95
+      ]
+    ],
+    "green_row_deficit_cisplatin": 0.09,
+    "deficit_interpretation": "left explicit as compartment loss (death), not renormalized",
+    "net_flux_green_to_blue_per_day": {
+      "untreated": 0.19,
+      "cisplatin_2uM": -0.04
+    },
+    "predicted_green_fold_day10": {
+      "untreated": 0.38,
+      "cisplatin_2uM": 1.72
+    }
+  },
+  "validation": {
+    "green_pct_of_aldh_high_gate": {
+      "patient_tissue_n5": [
+        1.94,
+        0.2,
+        17.28,
+        8.57,
+        3.27
+      ],
+      "cell_lines_measured": {
+        "GBC02": 43.8,
+        "SCC029B": 58.4,
+        "SCC070": 62.5
+      },
+      "model_steady_state": {
+        "GBC02": 32.3,
+        "SCC029B": 49.6,
+        "SCC070": 57.9
+      },
+      "culture_over_tissue_fold": 17.9
+    },
+    "patient_csc_pct_of_tumour": {
+      "observed_range": [
+        0.02,
+        0.816
+      ],
+      "observed_median": 0.142,
+      "model_predicted_median_range": [
+        1.53,
+        2.73
+      ],
+      "verdict": "model calibrated on cell lines OVER-predicts tissue by ~10-20x"
+    },
+    "eps_needed_to_reach_tissue_per_day": [
+      0.52,
+      0.9
+    ],
+    "negative_result": "no admissible de-differentiation rate reconciles cell-line-calibrated model with patient tissue; the gap requires a second mechanism (microenvironment / proliferation asymmetry), not a larger eps",
+    "stage4_testable_prediction": {
+      "quantity": "bulk sphere-forming frequency, GBC02 unsorted",
+      "predicted_pct": 10.62,
+      "basis": "composition-weighted mean of per-state ELDA frequencies",
+      "status": "no published bulk ELDA for GBC02 \u2014 unfalsified"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+nct,label,level,year,status,n
+NCT00841191,"Siltuximab (basket, incl. H&N)",receptor,2009,COMPLETED,84
+NCT01403064,Clazakizumab — oral mucositis*,receptor,2011,TERMINATED,76
+NCT06442709,Anti-IL-6R + anticoagulant (NPC),receptor,2021,UNKNOWN,100
+NCT03708224,Tocilizumab + atezo + tira (HNSCC),receptor,2019,ACTIVE,55
+NCT00696176,"STAT3 decoy, intratumoral",downstream,2008,COMPLETED,32
+NCT02593929,Ruxolitinib,downstream,2017,WITHDRAWN,0
+NCT03195699,"TTI-101 (STAT3), Ph1 basket",downstream,2017,COMPLETED,64
+NCT03153982,Ruxolitinib,downstream,2018,TERMINATED,16
+NCT05814666,Danvatirsen + pembrolizumab,downstream,2023,TERMINATED,69
+NCT05668949,TTI-101 + pembrolizumab,downstream,2025,WITHDRAWN,0
+NCT06919666,NT219 + pembro/cetuximab,downstream,2025,ACTIVE,29
+NCT07840456,Ruxolitinib + pembrolizumab,downstream,2026,PLANNED,66

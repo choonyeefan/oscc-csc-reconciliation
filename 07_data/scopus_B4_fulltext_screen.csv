@@ -1,0 +1,27 @@
+doi,Year,Title,kind,fulltext_screened,n_model,n_stem,model_terms,deep_verdict
+10.1186/s12943-016-0512-8,2016,Oral squamous cell carcinoma: MicroRNA expression profiling and integrative analyses for elucidation of tumourigenesis mechanism,fulltext,True,0,2,,NO (confirmed)
+10.1016/j.neo.2017.05.002,2017,UALCAN: A Portal for Facilitating Tumor Subgroup Gene Expression and Survival Analyses,fulltext,True,0,1,,NO (confirmed)
+10.3390/cancers12092498,2020,Drug vulnerabilities and disease prognosis linked to the stem cell-like gene expression program triggered by the RHO GTPase activator VAV2 in hyperplastic keratinocytes and head and neck cancer,fulltext,True,0,4,,NO (confirmed)
+10.3390/cells9030731,2020,The leader position of mesenchymal cells expressing n-cadherin in the collective migration of epithelial cancer,fulltext,True,0,1,,NO (confirmed)
+10.3390/ijms222111492,2021,Pdk1 inhibitor bx795 improves cisplatin and radio-efficacy in oral squamous cell carcinoma by downregulating the pdk1/cd47/akt-mediated glycolysis signaling pathway,fulltext,True,0,6,,NO (confirmed)
+10.3390/cancers15174420,2023,"Differentially Expressed Genes, miRNAs and Network Models: A Strategy to Shed Light on Molecular Interactions Driving HNSCC Tumorigenesis",fulltext,True,0,2,,NO (confirmed)
+10.3390/cimb45120592,2023,SRY-Related Transcription Factors in Head and Neck Squamous Cell Carcinomas: In Silico Based Analysis,fulltext,True,0,6,,NO (confirmed)
+10.1038/s41419-023-05857-2,2023,The deleted in oral cancer (DOC1 aka CDK2AP1) tumor suppressor gene is downregulated in oral squamous cell carcinoma by multiple microRNAs,fulltext,True,0,1,,NO (confirmed)
+10.3390/ijms24065310,2023,KDM5D Histone Demethylase Identifies Platinum-Tolerant Head and Neck Cancer Cells Vulnerable to Mitotic Catastrophe,fulltext,True,0,7,,NO (confirmed)
+10.1016/j.adro.2023.101319,2024,In Silico Analysis of Adjuvant Head and Neck Online Adaptive Radiation Therapy,fulltext,True,0,0,,NO (confirmed)
+10.3390/jpm14040436,2024,Computational Approach for Spatially Fractionated Radiation Therapy (SFRT) and Immunological Response in Precision Radiation Therapy,fulltext,True,1,1,mathematical model,NO (confirmed)
+10.3389/froh.2025.1605978,2025,Macrophages and the immune microenvironment in OPMDs: a systematic review of the literature,fulltext,True,0,3,,NO (confirmed)
+10.1007/s00262-026-04449-1,2026,Pan-cancer single-cell and spatial transcriptomics analyses delineate response-associated heterogeneity and therapeutic targets of tumor-infiltrating B cells following immune checkpoint blockade,fulltext,True,1,0,monte carlo,NO (confirmed)
+10.4103/jomfp.jomfp_393_25,2026,CDKN2A alterations in oral squamous cell carcinoma: A systematic review of diagnostic and prognostic significance,fulltext,True,0,0,,NO (confirmed)
+10.1371/journal.pcbi.1012915,2025,Epithelial competition determines gene therapy potential to suppress Fanconi Anemia oral cancer risk,fulltext,True,2,3,agent-based; cellular automat,NO (confirmed; already known)
+10.1016/j.ccell.2015.02.007,2015,In Silico Prescription of Anticancer Drugs to Cohorts of 28 Tumor Types Reveals Targeting Opportunities,abstract,False,0,0,,NOT screened at full text
+10.1007/s12015-018-9823-z,2018,Role of Telomeric TRF2 in Orosphere Formation and CSC Phenotype Maintenance Through Efficient DNA Repair Pathway and its Correlation with Recurrence in OSCC,abstract,False,0,3,,NOT screened at full text
+10.1111/odi.13107,2019,World Workshop on Oral Medicine VII: Targeting the oral microbiome Part 2: Current knowledge on malignant and potentially malignant oral disorders,abstract,False,0,0,,NOT screened at full text
+10.1158/2159-8290.CD-19-1384,2020,Single-cell analysis reveals fibroblast clusters linked to immunotherapy resistance in cancer,abstract,False,0,0,,NOT screened at full text
+10.1038/s41388-019-0990-4,2020,Reactivation of super-enhancers by KLF4 in human Head and Neck Squamous Cell Carcinoma,abstract,False,0,0,,NOT screened at full text
+10.1016/j.cancergen.2021.10.001,2021,Genotype-cancer association in patients with Fanconi anemia due to pathogenic variants in FANCD1 (BRCA2) or FANCN (PALB2),abstract,False,0,0,,NOT screened at full text
+10.1158/1541-7786.MCR-21-0066,2021,Establishment of a plasticity-associated risk model based on a SOX2- And SOX9-related gene set in head and neck squamous cell carcinoma,abstract,False,0,1,,NOT screened at full text
+10.1007/s13402-021-00645-6,2022,AZD4547 targets the FGFR/Akt/SOX2 axis to overcome paclitaxel resistance in head and neck cancer,abstract,False,0,0,,NOT screened at full text
+10.1158/0008-5472.CAN-23-3594,2024,Integrative Multiomics Analyses Identify Molecular Subtypes of Head and Neck Squamous Cell Carcinoma with Distinct Therapeutic Vulnerabilities,abstract,False,0,0,,NOT screened at full text
+10.1111/jop.13497,2024,Can a cup a day keep cancer away? A systematic review exploring the potential of coffee constituents in preventing oral squamous cell carcinoma,abstract,False,0,0,,NOT screened at full text
+10.1093/nar/gkaf791,2025,Inferring causal trajectories from spatial transcriptomics using CASCAT,fulltext,True,1,2,markov,UPGRADED — cite and discuss

@@ -1,0 +1,17 @@
+theme,pubmed_records,pct_of_field
+ALL IL6 + HN,1672,100.0
+"IL-6 blockade, no disease limit",1355,
+serum/plasma IL-6,550,32.9
+prognosis/survival,542,32.4
+immune/TME,394,23.6
+EMT/invasion,370,22.1
+STAT3/JAK signalling,269,16.1
+salivary IL-6,133,8.0
+OPMD/premalignant,117,7.0
+chemo/radioresistance,78,4.7
+cancer stem cells,76,4.5
+HPV status,75,4.5
+cachexia,59,3.5
+genetic polymorphism,47,2.8
+IL-6 blockade (any),42,2.5
+IL-6 + mathematical model,19,1.1

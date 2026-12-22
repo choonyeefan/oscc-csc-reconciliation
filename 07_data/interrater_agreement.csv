@@ -1,0 +1,15 @@
+statistic,subset,value
+"ICC(2,1) absolute agreement",as submitted (52.6 typo),0.4853
+"ICC(2,1) absolute agreement",as corrected (5.26),0.9991
+"ICC(2,3) mean of raters",as submitted,0.7388
+"ICC(2,3) mean of raters",as corrected,0.9997
+Fleiss kappa (0.5 pp bins),as submitted,0.5137
+Fleiss kappa (0.5 pp bins),as corrected,0.5137
+"Fleiss kappa, bin-origin shift range",as submitted,0.439-0.550
+pairwise within +-0.5pp: human vs machine A,as corrected,80%
+pairwise within +-0.5pp: human vs machine B,as corrected,80%
+pairwise within +-0.5pp: machine A vs machine B,both,100%
+V006 human corrected vs agent 5.9,pp difference,0.64
+V006 human corrected vs R3 6.3,pp difference,1.04
+V006 human corrected vs 300dpi 6.42,pp difference,1.16
+n (complete three-way overlap),rows,10

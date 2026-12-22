@@ -1,0 +1,9 @@
+query,concept_summary,scopus_n,pubmed_analogue_n,assessment
+B1 q1,"AU-ID(""Singh, Sandeep"") AND AFFIL(...)",0,n/a,"BROKEN — AU-ID takes a numeric Scopus Author ID, not a name string"
+B1 q2,"AF-ID(""National Institute of Biomedical Genomics"") AND ...",0,n/a,"BROKEN — AF-ID takes a numeric Affiliation ID, not a name string"
+B2 q1,absorbing/steady state AND CSC AND transition matrix,0,4,plausible — PubMed analogue returns only 4
+B2 q2,Markov chain AND oral/H&N AND stem,0,3,plausible — PubMed analogue returns only 3
+B2 q3,CellTrans AND cancer,0,5,IMPLAUSIBLE — re-run
+B3 q1,dedifferentiation AND rate AND cancer stem cell,0,18,IMPLAUSIBLE — Scopus field scope is wider than PubMed tiab; re-run
+B3 q2,CD24 AND ALDH AND transition AND oral/H&N,0,1,plausible but marginal — re-run to confirm
+B4,agent-based/in silico AND oral/H&N AND stem/plasticity,30,—,executed correctly: 29/30 carry a concept-1 term in title/abstract

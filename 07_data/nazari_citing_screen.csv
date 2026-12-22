@@ -1,0 +1,9 @@
+doi,year,title,reason,verdict
+10.1002/cso2.1019,2021,A validated mathematical model of FGFR3-mediated tumor growth (bladder),"mathematical model but BLADDER cancer, no CSC states",NO
+10.1038/s41416-023-02186-1,2023,Preclinical models in head and neck squamous cell carcinoma,"review of EXPERIMENTAL models (cell lines, 3D, murine); not computational",NO
+10.1016/j.drup.2022.100806,2022,Microenvironment-driven intratumoral heterogeneity in head and neck cancers,review of microenvironment biology; no model,NO
+10.1016/j.canlet.2022.215839,2022,CAF-like fibroblasts in vocal fold leukoplakia,experimental immunology,NO
+10.1007/s13402-021-00645-6,2021,AZD4547 targets FGFR/Akt/SOX2 axis in HNSCC,experimental drug study,NO
+10.1038/s41416-026-03625-5,2026,"ENPP1 mutation drives cisplatin resistance, hypopharyngeal SCC",experimental mechanism study,NO
+10.5812/hepatmon-134381,2023,Dicer inhibits hepatocellular carcinoma via IL-6,different disease,NO
+10.26481/dis.20230324aw,2023,Head and neck cancer cachexia,clinical cachexia index study,NO

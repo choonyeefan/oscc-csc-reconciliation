@@ -1,0 +1,33 @@
+row,ID,system,measure,extraction_method,agent_value,r1r2_value,r1r2_verdict,agent_remeasured_400dpi,adopted_value,in_control_sample
+1,V003,SCC-070 oral cancer cell line,CD24-low/ALDH-high (Red) % of CD44+ cells,DIGITIZED (pixel),9.7,9.4,OK,9.6,9.7,False
+2,V029,"smallest tumour, evolving, t=730 d",CSC % of total cells,PRINTED (transcribed),0.131,,OK,,0.131,True
+3,V002,GBC02 oral cancer cell line,CD24-high/ALDH-high (Green) % of CD44+ cells,DIGITIZED (pixel),7.0,7.5,OK,7.1,7.0,False
+4,V010,SCC-032 oral cancer cell line,CD24-high/ALDH-high (Green) % of CD44+ cells,DIGITIZED (pixel),0.0,0.0,OK,0.0,0.0,False
+5,V014,resected patient oral tumour #4,CD24-high/ALDH-high % of lineage-negative cells,DIGITIZED (pixel),4.35,,unreadable,,4.35,False
+6,V006,SCC-029B oral cancer cell line,CD24-high/ALDH-high (Green) % of CD44+ cells,DIGITIZED (pixel),5.9,52.6,DIFF,6.2,5.9,False
+7,V053,"whole tumour, p_mut=0.5, t~677 d",CSC % of total cells (curve exits axis before 730 d),DIGITIZED (pixel),0.777,,unreadable,,0.777,False
+8,V017,resected patient oral tumour #7,CD24-high/ALDH-high % of lineage-negative cells,DIGITIZED (pixel),10.69,,unreadable,,10.69,False
+9,V032,"in-silico core-needle biopsy, 72 angles","CSC fraction of sampled cells, minimum",PRINTED (transcribed),0.7,,OK,,0.7,True
+10,V050,"whole tumour, no mutation (control), t=730 d",CSC % of total cells,DIGITIZED (pixel),0.186,,unreadable,,0.186,False
+11,V054,"whole tumour, control, t=100 d",CSC % of total cells at start of plotted window,DIGITIZED (pixel),0.1354729729729729,,unreadable,,0.1354729729729729,False
+12,V012,resected patient oral tumour #2,CD24-high/ALDH-high % of lineage-negative cells,DIGITIZED (pixel),1.34,,unreadable,,1.34,False
+13,V046,patient tumour AP034 (S3-D),CD24-high/ALDH-high % of tumour (denominator-corrected),DERIVED (arithmetic),0.142,,OK,,0.142,True
+14,V013,resected patient oral tumour #3,CD24-high/ALDH-high % of lineage-negative cells,DIGITIZED (pixel),3.27,,unreadable,,3.27,False
+15,V051,"whole tumour, p_mut=0.1, t=730 d",CSC % of total cells,DIGITIZED (pixel),0.237,,unreadable,,0.237,False
+16,V001,GBC02 oral cancer cell line,CD24-low/ALDH-high (Red) % of CD44+ cells,DIGITIZED (pixel),9.0,9.4,OK,9.3,9.0,False
+17,V043,patient tumour AP037 (S3-C),CD24-high/ALDH-high % of tumour (denominator-corrected),DERIVED (arithmetic),0.816,,OK,,0.816,True
+18,V007,GBC035 oral cancer cell line,CD24-low/ALDH-high (Red) % of CD44+ cells,DIGITIZED (pixel),0.0,0.0,OK,0.0,0.0,False
+19,V057,"whole tumour, pmut0.5, t=100 d",CSC % of total cells at start of plotted window,DIGITIZED (pixel),0.1550675675675675,,unreadable,,0.1550675675675675,False
+20,V038,patient tumour AP039 (S3-B),ALDH-high % of lineage-negative cells (-DEAB),PRINTED (transcribed),10.0,,OK,,10.0,True
+21,V011,resected patient oral tumour #1,CD24-high/ALDH-high % of lineage-negative cells,DIGITIZED (pixel),0.21,,unreadable,,0.21,False
+22,V041,patient tumour AP037 (S3-C),ALDH-high % of lineage-negative cells (-DEAB),PRINTED (transcribed),4.72,,OK,,4.72,True
+23,V009,SCC-032 oral cancer cell line,CD24-low/ALDH-high (Red) % of CD44+ cells,DIGITIZED (pixel),4.3,4.3,OK,4.8,4.3,False
+24,V015,resected patient oral tumour #5,CD24-high/ALDH-high % of lineage-negative cells,DIGITIZED (pixel),6.93,,unreadable,,6.93,False
+25,V008,GBC035 oral cancer cell line,CD24-high/ALDH-high (Green) % of CD44+ cells,DIGITIZED (pixel),31.0,30.0,DIFF,29.4,29.4,False
+26,V056,"whole tumour, pmut0.3, t=100 d",CSC % of total cells at start of plotted window,DIGITIZED (pixel),0.1574324324324324,,unreadable,,0.1574324324324324,False
+27,V052,"whole tumour, p_mut=0.3, t=730 d",CSC % of total cells,DIGITIZED (pixel),0.379,,unreadable,,0.379,False
+28,V004,SCC-070 oral cancer cell line,CD24-high/ALDH-high (Green) % of CD44+ cells,DIGITIZED (pixel),16.2,16.2,OK,16.5,16.2,False
+29,V055,"whole tumour, pmut0.1, t=100 d",CSC % of total cells at start of plotted window,DIGITIZED (pixel),0.1425675675675675,,unreadable,,0.1425675675675675,False
+30,V027,"average tumour, control, t=730 d",CSC % of total cells,PRINTED (transcribed),0.187,,OK,,0.187,True
+31,V005,SCC-029B oral cancer cell line,CD24-low/ALDH-high (Red) % of CD44+ cells,DIGITIZED (pixel),4.2,4.3,OK,4.5,4.2,False
+32,V016,resected patient oral tumour #6,CD24-high/ALDH-high % of lineage-negative cells,DIGITIZED (pixel),9.82,,unreadable,,9.82,False

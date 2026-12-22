@@ -1,0 +1,16 @@
+The data in this repository (07_data/) are licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026 Gou Rean Wong, Yee Wen Choon, Yee Fan Choon
+
+You may share and adapt this material for any purpose, provided you give
+appropriate credit. Please cite the accompanying dataset:
+
+  Choon, Y.F., 2026. Extracted values, digitisation records and Markov model for a
+  re-analysis of cancer stem cell fractions in oral squamous cell carcinoma.
+  Mendeley Data, v1. https://doi.org/10.17632/bfckyn6b4f.1
+
+Values extracted from published studies remain facts reported by those studies;
+cite the original sources (listed in 07_data/reference_list.csv) when you use them.
+The source code in 06_code/ is licensed separately under the MIT licence (LICENSE).

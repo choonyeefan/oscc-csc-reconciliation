@@ -1,0 +1,33 @@
+ID,measure,extraction_method,adopted_value,r1r2_value,r3_value,agent_remeasure_300dpi,abs_diff,r3_verdict
+V007,CD24-low/ALDH-high (Red) % of CD44+ cells,DIGITIZED (pixel),0.0,0.0,0.0,0.0,0.0,agrees
+V008,CD24-high/ALDH-high (Green) % of CD44+ cells,DIGITIZED (pixel),29.4,30.0,29.4,29.21,0.0,agrees
+V010,CD24-high/ALDH-high (Green) % of CD44+ cells,DIGITIZED (pixel),0.0,0.0,0.0,0.0,0.0,agrees
+V027,CSC % of total cells,PRINTED (transcribed),0.187,,0.187,,0.0,agrees
+V029,CSC % of total cells,PRINTED (transcribed),0.131,,0.131,,0.0,agrees
+V032,"CSC fraction of sampled cells, minimum",PRINTED (transcribed),0.7,,0.7,,0.0,agrees
+V038,ALDH-high % of lineage-negative cells (-DEAB),PRINTED (transcribed),10.0,,10.0,,0.0,agrees
+V041,ALDH-high % of lineage-negative cells (-DEAB),PRINTED (transcribed),4.72,,4.72,,0.0,agrees
+V043,CD24-high/ALDH-high % of tumour (denominator-corrected),DERIVED (arithmetic),0.816,,0.8156,,0.0003999999999999,agrees
+V046,CD24-high/ALDH-high % of tumour (denominator-corrected),DERIVED (arithmetic),0.142,,0.1423,,0.0003,agrees
+V050,CSC % of total cells,DIGITIZED (pixel),0.186,,0.19,,0.004,agrees
+V051,CSC % of total cells,DIGITIZED (pixel),0.237,,0.241,,0.004,agrees
+V052,CSC % of total cells,DIGITIZED (pixel),0.379,,0.393,,0.014,agrees
+V053,CSC % of total cells (curve exits axis before 730 d),DIGITIZED (pixel),0.777,,0.795,,0.018,agrees
+V054,CSC % of total cells at start of plotted window,DIGITIZED (pixel),0.1354729729729729,,0.13,,0.0054729729729728,agrees
+V055,CSC % of total cells at start of plotted window,DIGITIZED (pixel),0.1425675675675675,,0.145,,0.0024324324324324,agrees
+V056,CSC % of total cells at start of plotted window,DIGITIZED (pixel),0.1574324324324324,,0.136,,0.0214324324324323,agrees
+V057,CSC % of total cells at start of plotted window,DIGITIZED (pixel),0.1550675675675675,,0.145,,0.0100675675675675,agrees
+V011,CD24-high/ALDH-high % of lineage-negative cells,DIGITIZED (pixel),0.21,,0.2,,0.0099999999999999,value agrees; LABEL disputed
+V012,CD24-high/ALDH-high % of lineage-negative cells,DIGITIZED (pixel),1.34,,1.3,,0.04,value agrees; LABEL disputed
+V013,CD24-high/ALDH-high % of lineage-negative cells,DIGITIZED (pixel),3.27,,3.3,,0.0299999999999998,value agrees; LABEL disputed
+V014,CD24-high/ALDH-high % of lineage-negative cells,DIGITIZED (pixel),4.35,,4.4,,0.0500000000000007,value agrees; LABEL disputed
+V015,CD24-high/ALDH-high % of lineage-negative cells,DIGITIZED (pixel),6.93,,6.9,,0.0299999999999993,value agrees; LABEL disputed
+V016,CD24-high/ALDH-high % of lineage-negative cells,DIGITIZED (pixel),9.82,,9.8,,0.0199999999999995,value agrees; LABEL disputed
+V017,CD24-high/ALDH-high % of lineage-negative cells,DIGITIZED (pixel),10.69,,10.7,,0.0099999999999997,value agrees; LABEL disputed
+V001,CD24-low/ALDH-high (Red) % of CD44+ cells,DIGITIZED (pixel),9.0,9.4,9.3,8.78,0.3000000000000007,within figure precision floor (0.5 pp)
+V002,CD24-high/ALDH-high (Green) % of CD44+ cells,DIGITIZED (pixel),7.0,7.5,7.3,7.43,0.2999999999999998,within figure precision floor (0.5 pp)
+V003,CD24-low/ALDH-high (Red) % of CD44+ cells,DIGITIZED (pixel),9.7,9.4,9.6,9.12,0.0999999999999996,within figure precision floor (0.5 pp)
+V004,CD24-high/ALDH-high (Green) % of CD44+ cells,DIGITIZED (pixel),16.2,16.2,16.3,16.67,0.1000000000000014,within figure precision floor (0.5 pp)
+V005,CD24-low/ALDH-high (Red) % of CD44+ cells,DIGITIZED (pixel),4.2,4.3,4.6,3.94,0.3999999999999994,within figure precision floor (0.5 pp)
+V006,CD24-high/ALDH-high (Green) % of CD44+ cells,DIGITIZED (pixel),5.9,52.6,6.3,6.42,0.3999999999999994,within figure precision floor (0.5 pp)
+V009,CD24-low/ALDH-high (Red) % of CD44+ cells,DIGITIZED (pixel),4.3,4.3,4.8,4.28,0.5,within figure precision floor (0.5 pp)

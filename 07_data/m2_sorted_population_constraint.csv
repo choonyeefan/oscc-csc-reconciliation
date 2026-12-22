@@ -1,0 +1,4 @@
+line,eps_required_by_steady_state,eps_permitted_by_sorted_data_LOD1_d10,fold_gap,predicted_cd24low_d10_pct_at_required_eps,predicted_cd24low_d30_pct_at_required_eps,steady_cd24low_pct_at_permitted_eps,observed_cd24low_pct
+GBC02,0.0175,0.00114,15.4,14.3,25.5,2.42,27.6
+SCC029B,0.0182,0.00129,14.2,13.2,29.6,8.62,57.2
+SCC070,0.0223,0.00117,19.1,17.4,29.4,2.43,32.2

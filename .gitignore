@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.DS_Store
+~$*
+# kept out deliberately (see README)
+08_sources/
+09_literature/
+03_deposit/
+*.zip
+export_*.csv
+_old_versions/
+_to_delete/
+# manuscript text is never committed
+*manuscript*
+*paper_draft*
+# third-party material, never committed
+graphical_abstract*
+Instructions to Authors*
+evidence_fig1E*
+# only code and data are published before the paper is submitted
+01_*/
+02_*/
+04_*/
+05_*/
+highlights*
+title_alternatives*
