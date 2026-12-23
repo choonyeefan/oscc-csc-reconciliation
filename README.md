@@ -37,9 +37,13 @@ Needs Python 3 with NumPy. `md2pdf.py` additionally needs ReportLab and Matplotl
 
 The archival version of the data and code is the Mendeley Data deposit:
 
-Choon, Y.F., 2026. Extracted values, digitisation records and Markov model for a re-analysis of
+Wong, G.R., Choon, Y.F., Choon, Y.W., 2026. Extracted values, digitisation records and Markov model for a re-analysis of
 cancer stem cell fractions in oral squamous cell carcinoma. Mendeley Data, v1.
 https://doi.org/10.17632/bfckyn6b4f.1
+
+## Related
+
+- Code only, as a standalone repository: https://github.com/choonyeefan/oscc-csc-markov-model
 
 ## Licence
 
